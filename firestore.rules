@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// FieldSync Firestore Security Rules
+// Enforces strict per-agent tenant isolation when Firebase Auth is enabled.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /agents/{agentId}/visits/{visitId} {
+      // Only the authenticated field agent can read or write their own visits.
+      allow read: if request.auth != null && request.auth.uid == agentId;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == agentId
+        && request.resource.data.agentId == agentId
+        && request.resource.data.id == visitId
+        && request.resource.data.shopName is string
+        && request.resource.data.shopName.size() > 0
+        && request.resource.data.shopName.size() <= 160
+        && request.resource.data.isDeleted is bool;
+
+      // Hard deletes are disallowed — offline clients use soft-delete tombstones.
+      allow delete: if false;
+    }
+  }
+}
