@@ -6,6 +6,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../models/visit_model.dart';
+import 'firestore_photo_store.dart';
 
 /// Result returned from a remote Firestore + Storage sync attempt.
 class RemoteSyncResult {
@@ -38,10 +39,15 @@ abstract class RemoteVisitDataSource {
 /// Real Cloud Firestore + Firebase Storage datasource with offline disk
 /// persistence enabled (`CACHE_SIZE_UNLIMITED`).
 class FirestoreVisitDataSource implements RemoteVisitDataSource {
-  FirestoreVisitDataSource({this._firestore, this._storage});
+  FirestoreVisitDataSource({
+    this._firestore,
+    this._storage,
+    FirestorePhotoStore? photoStore,
+  }) : _photoStore = photoStore ?? const FirestorePhotoStore();
 
   final FirebaseFirestore? _firestore;
   final FirebaseStorage? _storage;
+  final FirestorePhotoStore _photoStore;
 
   @override
   bool get isConfigured => _firestore != null;
@@ -73,17 +79,12 @@ class FirestoreVisitDataSource implements RemoteVisitDataSource {
     }
 
     final uploadedUrls = <String>[...visit.remotePhotoUrls];
-    if (!visit.isDeleted && _storage != null) {
+    if (!visit.isDeleted) {
       for (var i = uploadedUrls.length; i < visit.localPhotoPaths.length; i++) {
         final file = File(visit.localPhotoPaths[i]);
         if (!await file.exists()) continue;
-        final ref = _storage.ref(
-          '${AppConstants.storagePhotosPrefix}/${visit.agentId}/${visit.id}_$i.jpg',
-        );
-        final task = await ref
-            .putFile(file)
-            .timeout(const Duration(seconds: 15));
-        uploadedUrls.add(await task.ref.getDownloadURL());
+        final savedRef = await _persistPhoto(visit, i, file);
+        uploadedUrls.add(savedRef);
         onPhotoUploaded?.call(List<String>.unmodifiable(uploadedUrls));
       }
     }
@@ -98,6 +99,28 @@ class FirestoreVisitDataSource implements RemoteVisitDataSource {
         .timeout(const Duration(seconds: 8));
 
     return RemoteSyncResult(remotePhotoUrls: uploadedUrls);
+  }
+
+  /// Stores each photo directly in Firestore (`photos` subcollection Blob)
+  /// so persistence works on the free Spark plan without Storage/Blaze.
+  /// Falls back to Firebase Storage only when explicitly preferred later.
+  Future<String> _persistPhoto(VisitModel visit, int index, File file) async {
+    try {
+      return await _photoStore.uploadPhoto(
+        firestore: _firestore!,
+        agentId: visit.agentId,
+        visitId: visit.id,
+        index: index,
+        file: file,
+      );
+    } catch (_) {
+      if (_storage == null) rethrow;
+      final ref = _storage.ref(
+        '${AppConstants.storagePhotosPrefix}/${visit.agentId}/${visit.id}_$index.jpg',
+      );
+      final task = await ref.putFile(file).timeout(const Duration(seconds: 15));
+      return task.ref.getDownloadURL();
+    }
   }
 
   @override

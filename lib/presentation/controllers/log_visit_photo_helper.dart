@@ -17,9 +17,9 @@ class LogVisitPhotoHelper {
   }) async {
     final picked = await _picker.pickImage(
       source: ImageSource.camera,
-      maxWidth: 1600,
-      maxHeight: 1600,
-      imageQuality: 80,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 65,
     );
     if (picked == null) return null;
     return _photoDataSource.persistPhoto(
@@ -34,9 +34,9 @@ class LogVisitPhotoHelper {
     required String visitId,
   }) async {
     final files = await _picker.pickMultiImage(
-      maxWidth: 1600,
-      maxHeight: 1600,
-      imageQuality: 80,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 65,
     );
     final paths = <String>[];
     for (final file in files) {

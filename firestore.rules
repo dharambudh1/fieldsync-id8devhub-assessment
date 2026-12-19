@@ -19,6 +19,18 @@ service cloud.firestore {
 
       // Hard deletes are disallowed — offline clients use soft-delete tombstones.
       allow delete: if false;
+
+      // Shop-front photo blobs stored directly in Firestore (Spark-plan friendly).
+      match /photos/{photoId} {
+        allow read: if request.auth != null && request.auth.uid == agentId;
+
+        allow create, update: if request.auth != null
+          && request.auth.uid == agentId
+          && request.resource.data.data is bytes
+          && request.resource.data.sizeBytes <= 921600;
+
+        allow delete: if request.auth != null && request.auth.uid == agentId;
+      }
     }
   }
 }

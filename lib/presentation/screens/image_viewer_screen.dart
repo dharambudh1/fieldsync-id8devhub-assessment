@@ -5,6 +5,8 @@ import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 import '../../core/l10n/tr_keys.dart';
+import '../../data/datasources/firestore_photo_store.dart';
+import '../widgets/image_viewer_parts.dart';
 
 /// Swipeable full-screen photo viewer with pinch-to-zoom and prev/next buttons.
 class ImageViewerScreen extends StatefulWidget {
@@ -57,56 +59,54 @@ class _ImageViewerScreenState extends State<ImageViewerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.black,
+    appBar: AppBar(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: Text(
-          _total > 1 ? '$_title · ${_currentIndex + 1}/$_total' : _title,
-          style: const TextStyle(color: Colors.white, fontSize: 16),
-        ),
+      foregroundColor: Colors.white,
+      iconTheme: const IconThemeData(color: Colors.white),
+      title: Text(
+        _total > 1 ? '$_title · ${_currentIndex + 1}/$_total' : _title,
+        style: const TextStyle(color: Colors.white, fontSize: 16),
       ),
-      body: _total == 0
-          ? const _MissingImage()
-          : Stack(
-              children: [
-                PageView.builder(
-                  controller: _pageController,
-                  itemCount: _total,
-                  onPageChanged: (i) => setState(() => _currentIndex = i),
-                  itemBuilder: (_, index) {
-                    final local = index < _localPaths.length
-                        ? _localPaths[index]
-                        : null;
-                    final remote = index < _remoteUrls.length
-                        ? _remoteUrls[index]
-                        : null;
-                    return _ZoomablePhoto(localPath: local, remoteUrl: remote);
-                  },
+    ),
+    body: _total == 0
+        ? const MissingPhotoPlaceholder()
+        : Stack(
+            children: [
+              PageView.builder(
+                controller: _pageController,
+                itemCount: _total,
+                onPageChanged: (i) => setState(() => _currentIndex = i),
+                itemBuilder: (_, index) {
+                  final local = index < _localPaths.length
+                      ? _localPaths[index]
+                      : null;
+                  final remote = index < _remoteUrls.length
+                      ? _remoteUrls[index]
+                      : null;
+                  return _ZoomablePhoto(localPath: local, remoteUrl: remote);
+                },
+              ),
+              if (_total > 1) ...[
+                ImageViewerArrow(
+                  alignment: Alignment.centerLeft,
+                  icon: HugeIcons.strokeRoundedArrowLeft01,
+                  tooltip: TrKeys.prevPhotoTooltip.tr,
+                  enabled: _currentIndex > 0,
+                  onTap: () => _goTo(_currentIndex - 1),
                 ),
-                if (_total > 1) ...[
-                  _NavArrow(
-                    alignment: Alignment.centerLeft,
-                    icon: HugeIcons.strokeRoundedArrowLeft01,
-                    tooltip: TrKeys.prevPhotoTooltip.tr,
-                    enabled: _currentIndex > 0,
-                    onTap: () => _goTo(_currentIndex - 1),
-                  ),
-                  _NavArrow(
-                    alignment: Alignment.centerRight,
-                    icon: HugeIcons.strokeRoundedArrowRight01,
-                    tooltip: TrKeys.nextPhotoTooltip.tr,
-                    enabled: _currentIndex < _total - 1,
-                    onTap: () => _goTo(_currentIndex + 1),
-                  ),
-                ],
+                ImageViewerArrow(
+                  alignment: Alignment.centerRight,
+                  icon: HugeIcons.strokeRoundedArrowRight01,
+                  tooltip: TrKeys.nextPhotoTooltip.tr,
+                  enabled: _currentIndex < _total - 1,
+                  onTap: () => _goTo(_currentIndex + 1),
+                ),
               ],
-            ),
-    );
-  }
+            ],
+          ),
+  );
 }
 
 class _ZoomablePhoto extends StatelessWidget {
@@ -121,7 +121,11 @@ class _ZoomablePhoto extends StatelessWidget {
         localPath != null &&
         localPath!.isNotEmpty &&
         File(localPath!).existsSync();
-    final hasRemote = remoteUrl != null && remoteUrl!.isNotEmpty;
+    final hasRemote =
+        remoteUrl != null &&
+        remoteUrl!.isNotEmpty &&
+        !FirestorePhotoStore.isFirestoreRef(remoteUrl!);
+
     return Center(
       child: InteractiveViewer(
         maxScale: 4,
@@ -130,70 +134,11 @@ class _ZoomablePhoto extends StatelessWidget {
             : (hasRemote
                   ? Image.network(
                       remoteUrl!,
-                      errorBuilder: (_, _, _) => const _MissingImage(),
+                      errorBuilder: (_, _, _) =>
+                          const MissingPhotoPlaceholder(),
                     )
-                  : const _MissingImage()),
+                  : const MissingPhotoPlaceholder()),
       ),
     );
   }
-}
-
-class _NavArrow extends StatelessWidget {
-  const _NavArrow({
-    required this.alignment,
-    required this.icon,
-    required this.tooltip,
-    required this.enabled,
-    required this.onTap,
-  });
-
-  final Alignment alignment;
-  final List<List<dynamic>> icon;
-  final String tooltip;
-  final bool enabled;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Align(
-    alignment: alignment,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: IconButton.filled(
-        tooltip: tooltip,
-        onPressed: enabled ? onTap : null,
-        style: IconButton.styleFrom(
-          backgroundColor: Colors.black.withValues(alpha: 0.55),
-          disabledBackgroundColor: Colors.black.withValues(alpha: 0.2),
-        ),
-        icon: HugeIcon(
-          icon: icon,
-          color: enabled ? Colors.white : Colors.white38,
-          size: 22,
-        ),
-      ),
-    ),
-  );
-}
-
-class _MissingImage extends StatelessWidget {
-  const _MissingImage();
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const HugeIcon(
-          icon: HugeIcons.strokeRoundedImageNotFound01,
-          color: Colors.white54,
-          size: 48,
-        ),
-        const SizedBox(height: 12),
-        Text(
-          TrKeys.unavailablePhoto.tr,
-          style: const TextStyle(color: Colors.white70, fontSize: 14),
-        ),
-      ],
-    ),
-  );
 }

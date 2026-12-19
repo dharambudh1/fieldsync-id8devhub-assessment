@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../data/datasources/firestore_photo_store.dart';
 
 /// Square cover thumbnail for a visit's photos with expand and count badges.
 /// Tapping opens the swipeable full-screen photo viewer.
@@ -91,7 +92,9 @@ class VisitPhotoThumbnail extends StatelessWidget {
   }
 
   Widget _remoteOrFallback(String? url) {
-    if (url != null && url.isNotEmpty) {
+    if (url != null &&
+        url.isNotEmpty &&
+        !FirestorePhotoStore.isFirestoreRef(url)) {
       return Image.network(
         url,
         fit: BoxFit.cover,
