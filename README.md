@@ -78,6 +78,8 @@ agents/{agentId}/visits/{visitId}/photos/photo_{index}
 flutter pub get && flutter run
 ```
 
+> **Firebase config files (`google-services.json`, `GoogleService-Info.plist`, `lib/firebase_options.dart`) are intentionally gitignored** so no project secrets are committed to this public repo. Fresh clones run cleanly out of the box using the persistent **local offline queue (`Demo mode`)**. To test **live Cloud Firestore** immediately on Android, install [fieldsync-universal.apk](assets/releases/fieldsync-universal.apk) — or connect your own Firebase project with `flutterfire configure` below.
+
 ### Verify Code Quality & Tests
 
 ```bash
