@@ -6,21 +6,26 @@ An **offline-first Flutter field visit logging app** built with **Clean Architec
 
 ## 1. Videos
 
-- **Full Live End-to-End Walkthrough:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — `1920×1248`, H.264 MP4)*
-  - Covers: empty Cloud Firestore → Agent 1 login (`1111`) → offline 2-photo visit → **Failed** with backoff retry → **Online** → **Synced** → Firestore document & JPEG `Blob` subcollection (`photo_0`, `photo_1`) → **Edit** (`20 cases` → `30 cases`) → **Delete** (`isDeleted: true` tombstone).
+https://github.com/dharambudh1/id8devhub_assessment/raw/main/assets/demo/fieldsync_demo.mp4
+
+> **Direct link:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — `1920×1248`, H.264 MP4)*  
+> Covers: empty Cloud Firestore → Agent 1 login (`1111`) → offline 2-photo visit → **Failed** with backoff retry → **Online** → **Synced** → Firestore document & JPEG `Blob` subcollection (`photo_0`, `photo_1`) → **Edit** (`20 cases` → `30 cases`) → **Delete** (`isDeleted: true` tombstone).
 
 ---
 
 ## 2. Phone Screenshots
 
-| Screen | Android (`emulator-5554`) | iOS (`iPhone 18 Pro`) |
-| --- | :---: | :---: |
-| **1. Agent Selection**<br><sub>Live `pending` & `Failed` badges per agent + PIN gate</sub> | <img src="assets/screenshots/android/01_agent_selection.png" width="230" alt="Android Agent Selection" /> | <img src="assets/screenshots/ios/01_agent_selection.png" width="230" alt="iOS Agent Selection" /> |
-| **2. Dashboard — Top**<br><sub>KPIs (`3 / 1 / 1 / 1`), red progress bar, Failed & Pending + live backoff countdown</sub> | <img src="assets/screenshots/android/02_dashboard_top.png" width="230" alt="Android Dashboard Top" /> | <img src="assets/screenshots/ios/02_dashboard_top.png" width="230" alt="iOS Dashboard Top" /> |
-| **3. Dashboard — Bottom**<br><sub>Pending & Synced card (`2 photos`, `+1` badge, `Up to date`)</sub> | <img src="assets/screenshots/android/03_dashboard_bottom.png" width="230" alt="Android Dashboard Bottom" /> | <img src="assets/screenshots/ios/03_dashboard_bottom.png" width="230" alt="iOS Dashboard Bottom" /> |
-| **4. New Visit**<br><sub>Validated inputs, outcome chips, multi-photo picker, floating `Save Visit`</sub> | <img src="assets/screenshots/android/04_new_visit.png" width="230" alt="Android New Visit" /> | <img src="assets/screenshots/ios/04_new_visit.png" width="230" alt="iOS New Visit" /> |
-| **5. Edit Visit**<br><sub>Delete in AppBar, 2 attached photos, no redundant Retry when synced</sub> | <img src="assets/screenshots/android/05_edit_visit.png" width="230" alt="Android Edit Visit" /> | <img src="assets/screenshots/ios/05_edit_visit.png" width="230" alt="iOS Edit Visit" /> |
-| **6. Full-Screen Image Preview**<br><sub>Swipeable `PageView`, prev/next arrows, pinch-to-zoom, `1/2` counter</sub> | <img src="assets/screenshots/android/06_image_preview.png" width="230" alt="Android Image Preview" /> | <img src="assets/screenshots/ios/06_image_preview.png" width="230" alt="iOS Image Preview" /> |
+### Android (`emulator-5554`)
+
+| 1. Agent Selection | 2. Dashboard (Top) | 3. Dashboard (Bottom) | 4. New Visit | 5. Edit Visit | 6. Image Preview |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/android/01_agent_selection.png" width="128" alt="Android Agent Selection" /> | <img src="assets/screenshots/android/02_dashboard_top.png" width="128" alt="Android Dashboard Top" /> | <img src="assets/screenshots/android/03_dashboard_bottom.png" width="128" alt="Android Dashboard Bottom" /> | <img src="assets/screenshots/android/04_new_visit.png" width="128" alt="Android New Visit" /> | <img src="assets/screenshots/android/05_edit_visit.png" width="128" alt="Android Edit Visit" /> | <img src="assets/screenshots/android/06_image_preview.png" width="128" alt="Android Image Preview" /> |
+
+### iOS (`iPhone 18 Pro`)
+
+| 1. Agent Selection | 2. Dashboard (Top) | 3. Dashboard (Bottom) | 4. New Visit | 5. Edit Visit | 6. Image Preview |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/screenshots/ios/01_agent_selection.png" width="128" alt="iOS Agent Selection" /> | <img src="assets/screenshots/ios/02_dashboard_top.png" width="128" alt="iOS Dashboard Top" /> | <img src="assets/screenshots/ios/03_dashboard_bottom.png" width="128" alt="iOS Dashboard Bottom" /> | <img src="assets/screenshots/ios/04_new_visit.png" width="128" alt="iOS New Visit" /> | <img src="assets/screenshots/ios/05_edit_visit.png" width="128" alt="iOS Edit Visit" /> | <img src="assets/screenshots/ios/06_image_preview.png" width="128" alt="iOS Image Preview" /> |
 
 > **Note:** Android screenshot shows live Cloud Firestore connected (`Firestore offline sync active`); iOS screenshot shows graceful fallback (`Local offline queue · Demo mode`) because `GoogleService-Info.plist` is gitignored for public-repo security. Both platforms connect to live Cloud Firestore when their local Firebase config file is present.
 
