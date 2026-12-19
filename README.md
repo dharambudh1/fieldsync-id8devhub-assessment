@@ -2,12 +2,16 @@
 
 An **offline-first Flutter field visit logging app** built with **Clean Architecture**, **GetX**, **Cloud Firestore offline persistence**, **two-way Last-Write-Wins (LWW) conflict resolution**, and **exponential backoff retry**.
 
-> **Download Universal Android APK:** [fieldsync-universal.apk](assets/releases/fieldsync-universal.apk) *(supports `armeabi-v7a`, `arm64-v8a`, and `x86_64` — works on every Android processor)*  
-> **Screen Recording:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — full live walkthrough: empty Firestore → Agent 1 login → offline 2-photo visit → Failed → Synced → Firestore document & JPEG Blob → Edit → Delete tombstone `isDeleted: true`)*
+---
+
+## 1. Videos
+
+- **Full Live End-to-End Walkthrough:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — `1920×1248`, H.264 MP4)*
+  - Covers: empty Cloud Firestore → Agent 1 login (`1111`) → offline 2-photo visit → **Failed** with backoff retry → **Online** → **Synced** → Firestore document & JPEG `Blob` subcollection (`photo_0`, `photo_1`) → **Edit** (`20 cases` → `30 cases`) → **Delete** (`isDeleted: true` tombstone).
 
 ---
 
-## Previews (Android & iOS — Identical Seeded Data)
+## 2. Phone Screenshots
 
 | Screen | Android (`emulator-5554`) | iOS (`iPhone 18 Pro`) |
 | --- | :---: | :---: |
@@ -18,11 +22,11 @@ An **offline-first Flutter field visit logging app** built with **Clean Architec
 | **5. Edit Visit**<br><sub>Delete in AppBar, 2 attached photos, no redundant Retry when synced</sub> | <img src="assets/screenshots/android/05_edit_visit.png" width="230" alt="Android Edit Visit" /> | <img src="assets/screenshots/ios/05_edit_visit.png" width="230" alt="iOS Edit Visit" /> |
 | **6. Full-Screen Image Preview**<br><sub>Swipeable `PageView`, prev/next arrows, pinch-to-zoom, `1/2` counter</sub> | <img src="assets/screenshots/android/06_image_preview.png" width="230" alt="Android Image Preview" /> | <img src="assets/screenshots/ios/06_image_preview.png" width="230" alt="iOS Image Preview" /> |
 
-> **Note:** Android screenshot shows live Cloud Firestore connected (`Firestore offline sync active`); iOS screenshot shows graceful fallback (`Local offline queue · Demo mode`) because `GoogleService-Info.plist` is gitignored for public-repo security.
+> **Note:** Android screenshot shows live Cloud Firestore connected (`Firestore offline sync active`); iOS screenshot shows graceful fallback (`Local offline queue · Demo mode`) because `GoogleService-Info.plist` is gitignored for public-repo security. Both platforms connect to live Cloud Firestore when their local Firebase config file is present.
 
 ---
 
-## Live Cloud Firestore Sync Proof
+## 3. Live Cloud Firestore Sync Proof
 
 Offline-logged visits automatically sync to Cloud Firestore (`agents/{agentId}/visits/{visitId}`) in `asia-south1` the moment connectivity returns, including soft-delete tombstones (`isDeleted`), client timestamps (`createdAt` / `updatedAt`), photo references (`remotePhotoUrls`), and Firestore's authoritative `serverUpdatedAt`.
 
@@ -33,10 +37,18 @@ agents/{agentId}/visits/{visitId}/photos/photo_{index}
 ```
 
 <p align="center">
-  <img src="assets/screenshots/firebase/firestore_live_sync.png" width="760" alt="Live Cloud Firestore visit documents and photos subcollection synced from Android emulator" />
+  <img src="assets/screenshots/firebase/firestore_live_sync.png" width="760" alt="Live Cloud Firestore visit document synced from Android emulator showing photos subcollection, two remotePhotoUrls entries, edited note, and isDeleted tombstone" />
   <br />
-  <sub>Showing live <code>agents/agent_1/visits</code> docs (<code>e1eb9730-...</code> &amp; <code>ee6deef8-...</code>), the <code>photos</code> subcollection, and the <code>firestore:agents/agent_1/visits/...</code> reference on the free Spark plan.</sub>
+  <sub>Showing live <code>agents/agent_1/visits/4bf0db1d-397c-494e-94cb-65f88b7f3476</code> with the <code>photos</code> subcollection, <code>photoSyncStatus: "synced"</code>, both <code>remotePhotoUrls</code> entries, edited note (<code>"Updated order to 30 cases"</code>), and soft-delete tombstone (<code>isDeleted: true</code>) on the free Spark plan.</sub>
 </p>
+
+---
+
+## 4. APK Download Links
+
+| Build | Download | Architectures | Notes |
+| --- | --- | --- | --- |
+| **Universal Release APK** | [fieldsync-universal.apk](assets/releases/fieldsync-universal.apk) | `armeabi-v7a`, `arm64-v8a`, `x86_64` | Works on every Android processor & emulator (`~54 MB`) |
 
 ---
 
