@@ -22,6 +22,16 @@ An **offline-first Flutter field visit logging app** built with **Clean Architec
 
 ---
 
+## Live Cloud Firestore Sync Proof
+
+Offline-logged visits automatically sync to Cloud Firestore (`agents/{agentId}/visits/{visitId}`) in `asia-south1` the moment connectivity returns, including soft-delete tombstones (`isDeleted`), client timestamps (`createdAt` / `updatedAt`), photo URLs (`remotePhotoUrls`), and Firestore's authoritative `serverUpdatedAt`:
+
+<p align="center">
+  <img src="assets/screenshots/firebase/firestore_live_sync.png" width="760" alt="Live Cloud Firestore document synced from Android emulator" />
+</p>
+
+---
+
 ## Requirements & Quick Start
 
 ### Required Tooling
