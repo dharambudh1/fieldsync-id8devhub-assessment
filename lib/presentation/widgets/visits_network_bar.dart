@@ -44,19 +44,23 @@ class VisitsNetworkBar extends StatelessWidget {
                   size: 16,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  controller.networkMode.value == NetworkMode.flaky
-                      ? TrKeys.signalFlaky.tr
-                      : (controller.effectiveOnline
-                            ? TrKeys.signalConnected.tr
-                            : TrKeys.signalOffline.tr),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: controller.effectiveOnline ? success : danger,
+                Expanded(
+                  child: Text(
+                    controller.networkMode.value == NetworkMode.flaky
+                        ? TrKeys.signalFlaky.tr
+                        : (controller.effectiveOnline
+                              ? TrKeys.signalConnected.tr
+                              : TrKeys.signalOffline.tr),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: controller.effectiveOnline ? success : danger,
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 8),
                 Text(
                   TrKeys.syncedRatio.trParams({
                     'synced': '${controller.syncedForSelectedDate}',

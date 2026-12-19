@@ -37,12 +37,16 @@ class LoginHeaderBanner extends StatelessWidget {
             size: 14,
           ),
           const SizedBox(width: 6),
-          Text(
-            TrKeys.loginBadge.tr,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: subtleText,
+          Flexible(
+            child: Text(
+              TrKeys.loginBadge.tr,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: subtleText,
+              ),
             ),
           ),
         ],

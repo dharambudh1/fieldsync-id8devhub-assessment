@@ -85,6 +85,7 @@ class LogVisitScreen extends StatelessWidget {
           child: Form(
             key: controller.formKey,
             child: ListView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: const EdgeInsets.fromLTRB(16, 18, 16, 100),
               children: [
                 VisitMetadataCard(controller: controller),
@@ -148,9 +149,13 @@ class _FormLabel extends StatelessWidget {
         size: 15,
       ),
       const SizedBox(width: 6),
-      Text(
-        text,
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      Expanded(
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        ),
       ),
     ],
   );

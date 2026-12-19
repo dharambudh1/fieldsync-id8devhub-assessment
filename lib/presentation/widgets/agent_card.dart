@@ -112,9 +112,13 @@ class AgentCard extends StatelessWidget {
                           size: 12,
                         ),
                         const SizedBox(width: 4),
-                        Text(
-                          agent.territory,
-                          style: TextStyle(fontSize: 12, color: subtleText),
+                        Expanded(
+                          child: Text(
+                            agent.territory,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 12, color: subtleText),
+                          ),
                         ),
                       ],
                     ),
@@ -158,12 +162,16 @@ class _QueueBadge extends StatelessWidget {
       children: [
         HugeIcon(icon: icon, color: color, size: 11),
         const SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            color: color,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
           ),
         ),
       ],

@@ -21,7 +21,8 @@ class VisitsEmptyState extends StatelessWidget {
         : AppColors.lightTextSecondary;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,

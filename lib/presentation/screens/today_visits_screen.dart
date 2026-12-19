@@ -145,6 +145,8 @@ class TodayVisitsScreen extends StatelessWidget {
               return RefreshIndicator(
                 onRefresh: () => controller.syncAllPending(force: true),
                 child: ListView.separated(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
                   itemCount: visits.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 12),

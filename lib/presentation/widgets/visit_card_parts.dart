@@ -52,13 +52,17 @@ class VisitIdChip extends StatelessWidget {
               size: 11,
             ),
             const SizedBox(width: 4),
-            Text(
-              'ID: $shortId',
-              style: TextStyle(
-                fontSize: 11,
-                fontFamily: 'monospace',
-                fontWeight: FontWeight.w600,
-                color: subtleText,
+            Flexible(
+              child: Text(
+                'ID: $shortId',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontFamily: 'monospace',
+                  fontWeight: FontWeight.w600,
+                  color: subtleText,
+                ),
               ),
             ),
             const SizedBox(width: 4),

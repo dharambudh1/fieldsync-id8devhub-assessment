@@ -49,13 +49,17 @@ class VisitsDateBar extends StatelessWidget {
                         size: 16,
                       ),
                       const SizedBox(width: 7),
-                      Text(
-                        AppDateUtils.formatDayHeader(
-                          controller.selectedDate.value,
-                        ),
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          AppDateUtils.formatDayHeader(
+                            controller.selectedDate.value,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],

@@ -102,18 +102,27 @@ class _KpiTile extends StatelessWidget {
               children: [
                 HugeIcon(icon: icon, color: color, size: 13),
                 const SizedBox(width: 4),
-                Text(
-                  value,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: color,
+                Flexible(
+                  child: Text(
+                    value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: color,
+                    ),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 2),
-            Text(label, style: TextStyle(fontSize: 10.5, color: muted)),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 10.5, color: muted),
+            ),
           ],
         ),
       ),

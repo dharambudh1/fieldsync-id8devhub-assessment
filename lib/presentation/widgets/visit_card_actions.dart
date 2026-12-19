@@ -38,52 +38,69 @@ class VisitCardActions extends StatelessWidget {
 
     return Row(
       children: [
-        if (visit.needsSync)
-          TextButton.icon(
-            onPressed: visit.syncStatus == SyncStatus.syncing ? null : onRetry,
-            icon: HugeIcon(
-              icon: HugeIcons.strokeRoundedRefresh,
-              color: infoColor,
-              size: 15,
-            ),
-            label: Text(
-              TrKeys.retryUpload.tr,
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: infoColor,
-              ),
-            ),
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-          )
-        else
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                HugeIcon(
-                  icon: HugeIcons.strokeRoundedCheckmarkCircle02,
-                  color: successColor,
-                  size: 14,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  TrKeys.upToDate.tr,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: successColor,
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: visit.needsSync
+                ? TextButton.icon(
+                    onPressed: visit.syncStatus == SyncStatus.syncing
+                        ? null
+                        : onRetry,
+                    icon: HugeIcon(
+                      icon: HugeIcons.strokeRoundedRefresh,
+                      color: infoColor,
+                      size: 15,
+                    ),
+                    label: Text(
+                      TrKeys.retryUpload.tr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: infoColor,
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        HugeIcon(
+                          icon: HugeIcons.strokeRoundedCheckmarkCircle02,
+                          color: successColor,
+                          size: 14,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            TrKeys.upToDate.tr,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: successColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
           ),
-        const Spacer(),
+        ),
         IconButton(
           tooltip: TrKeys.editVisitTooltip.tr,
           onPressed: onEdit,
