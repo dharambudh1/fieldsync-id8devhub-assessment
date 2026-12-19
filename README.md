@@ -3,7 +3,7 @@
 An **offline-first Flutter field visit logging app** built with **Clean Architecture**, **GetX**, **Cloud Firestore offline persistence**, **two-way Last-Write-Wins (LWW) conflict resolution**, and **exponential backoff retry**.
 
 > **Download Universal Android APK:** [fieldsync-universal.apk](assets/releases/fieldsync-universal.apk) *(supports `armeabi-v7a`, `arm64-v8a`, and `x86_64` — works on every Android processor)*  
-> **Screen Recording:** _[Add link to short demo video here]_
+> **Screen Recording:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — full live walkthrough: empty Firestore → Agent 1 login → offline 2-photo visit → Failed → Synced → Firestore document & JPEG Blob → Edit → Delete tombstone `isDeleted: true`)*
 
 ---
 
