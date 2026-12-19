@@ -33,7 +33,9 @@ agents/{agentId}/visits/{visitId}/photos/photo_{index}
 ```
 
 <p align="center">
-  <img src="assets/screenshots/firebase/firestore_live_sync.png" width="760" alt="Live Cloud Firestore document synced from Android emulator" />
+  <img src="assets/screenshots/firebase/firestore_live_sync.png" width="760" alt="Live Cloud Firestore visit documents and photos subcollection synced from Android emulator" />
+  <br />
+  <sub>Showing live <code>agents/agent_1/visits</code> docs (<code>e1eb9730-...</code> &amp; <code>ee6deef8-...</code>), the <code>photos</code> subcollection, and the <code>firestore:agents/agent_1/visits/...</code> reference on the free Spark plan.</sub>
 </p>
 
 ---
@@ -58,7 +60,7 @@ flutter pub get && flutter run
 
 ```bash
 flutter analyze   # 0 errors, 0 warnings, 0 infos
-flutter test      # 19/19 tests passing (17 unit + 2 widget)
+flutter test      # 21/21 tests passing (19 unit + 2 widget)
 ```
 
 ### Demo Agent PINs (Salted SHA-256)
