@@ -6,9 +6,14 @@ An **offline-first Flutter field visit logging app** built with **Clean Architec
 
 ## 1. Videos
 
-https://github.com/dharambudh1/id8devhub_assessment/raw/main/assets/demo/fieldsync_demo.mp4
+<p align="center">
+  <a href="assets/demo/fieldsync_demo.mp4">
+    <img src="assets/demo/fieldsync_demo.gif" width="760" alt="FieldSync live end-to-end demo — click to open full HD MP4" />
+  </a>
+  <br />
+  <sub><strong>Click preview to open full HD MP4:</strong> <a href="assets/demo/fieldsync_demo.mp4">fieldsync_demo.mp4</a> (2m 46s, 2.9 MB — <code>1920×1248</code>, H.264)</sub>
+</p>
 
-> **Direct link:** [fieldsync_demo.mp4](assets/demo/fieldsync_demo.mp4) *(2m 46s, 2.9 MB — `1920×1248`, H.264 MP4)*  
 > Covers: empty Cloud Firestore → Agent 1 login (`1111`) → offline 2-photo visit → **Failed** with backoff retry → **Online** → **Synced** → Firestore document & JPEG `Blob` subcollection (`photo_0`, `photo_1`) → **Edit** (`20 cases` → `30 cases`) → **Delete** (`isDeleted: true` tombstone).
 
 ---
